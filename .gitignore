@@ -1,6 +1,7 @@
 .venv/
 __pycache__/
 chroma_db/
+sample.pdf
 .env
 .env.*
 !.env.example
