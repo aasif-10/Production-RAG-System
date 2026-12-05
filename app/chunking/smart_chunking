@@ -1,0 +1,54 @@
+from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_community.document_loaders import PyPDFLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_experimental.text_splitter import SemanticChunker
+
+# Configuration
+USE_SEMANTIC_CHUNKING = True
+
+# Embedding model
+embedding_model = HuggingFaceEmbeddings(
+    model_name="sentence-transformers/all-MiniLM-L6-v2"
+)
+
+# Load PDF
+loader = PyPDFLoader("sample_rag_test.pdf")
+documents = loader.load()
+
+
+# Smart chunking
+def smart_chunking(documents, use_semantic=False):
+
+    if use_semantic:
+        print("Using Semantic Chunking")
+
+        splitter = SemanticChunker(
+            embeddings=embedding_model,
+            breakpoint_threshold_type="percentile",
+            breakpoint_threshold_amount=95,
+        )
+
+        chunks = splitter.split_documents(documents)
+
+        # Check semantic chunk sizes
+        if chunks and all(len(chunk.page_content) <= 100 for chunk in chunks):
+            return chunks
+
+        print("Semantic chunks too large. Switching to Recursive Chunking.")
+
+    print("Using Recursive Character Chunking")
+
+    splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
+
+    return splitter.split_documents(documents)
+
+
+# Execute
+chunks = smart_chunking(documents, USE_SEMANTIC_CHUNKING)
+
+# Display results
+print("Total chunks:", len(chunks))
+
+for i, chunk in enumerate(chunks):
+    print(f"\n--- Chunk {i+1} ---")
+    print(chunk.page_content)
