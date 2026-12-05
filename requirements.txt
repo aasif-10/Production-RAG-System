@@ -21,3 +21,6 @@ rank_bm25
 
 # Environment configuration
 python-dotenv
+
+# Observability and tracing
+langsmith
