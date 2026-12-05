@@ -1,9 +1,23 @@
+# LangChain framework
 langchain-core
-langchain-groq
-python-dotenv
-pypdf
-
+langchain-classic
 langchain-community
-langchain-huggingface
-sentence-transformers
+langchain-experimental
+
+# LangChain integrations
+langchain-groq
 langchain-chroma
+langchain-huggingface
+
+# Document loading and text splitting
+pypdf
+langchain-text-splitters
+
+# Embeddings
+sentence-transformers
+
+# Hybrid retrieval
+rank_bm25
+
+# Environment configuration
+python-dotenv
