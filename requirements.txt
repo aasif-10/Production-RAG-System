@@ -1,26 +1,23 @@
-# LangChain framework
-langchain-core
-langchain-classic
-langchain-community
-langchain-experimental
+# Web framework and server
+fastapi
+uvicorn
 
-# LangChain integrations
-langchain-groq
-langchain-chroma
-langchain-huggingface
-
-# Document loading and text splitting
-pypdf
-langchain-text-splitters
-
-# Embeddings
-sentence-transformers
-
-# Hybrid retrieval
-rank_bm25
-
-# Environment configuration
+# Templates and configuration
+jinja2
+pydantic-settings
 python-dotenv
 
-# Observability and tracing
-langsmith
+# Database and vector store
+psycopg[binary]
+pinecone
+supabase
+
+# Document parsing
+pypdf
+python-docx
+
+# Agent and workflow orchestration
+langgraph
+
+# Additional integration (observablity)
+glassflow-rius

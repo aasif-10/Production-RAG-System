@@ -1,9 +1,17 @@
+# Local Python environments
 .venv/
+venv/
+
+# Python-generated files
 __pycache__/
-chroma_db/
-data/chroma_db/
-/data/sample.pdf
+*.py[cod]
+
+# Local configuration and secrets
 .env
 .env.*
 !.env.example
-*.py[cod]
+
+# Test and lint caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
