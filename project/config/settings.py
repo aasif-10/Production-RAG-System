@@ -11,8 +11,6 @@ class Settings(BaseSettings):
 
     pinecone_api_key: str
     pinecone_index_host: str
-    pinecone_cloud: str
-    pinecone_region: str
     pinecone_ready_timeout: int
 
     supabase_project_url: str

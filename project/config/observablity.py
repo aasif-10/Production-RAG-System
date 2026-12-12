@@ -7,9 +7,9 @@ log = logging.getLogger(__name__)
 
 
 def initialize():
-    rius_api_key = get_settings().rius_api_key
+    settings = get_settings()
 
-    if not (rius_api_key):
+    if not settings.rius_api_key:
         log.warning("Rius API key is missing from .env, observablity will be disabled")
         return
 
@@ -18,7 +18,7 @@ def initialize():
         log.info("Rius observablity enabled")
 
     except Exception as e:
-        log.error(f"Error initializing Rius: {e}")
+        log.exception(f"Error initializing Rius: {e}")
         return
 
 

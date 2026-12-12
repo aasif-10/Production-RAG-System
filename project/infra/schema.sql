@@ -1,14 +1,14 @@
 CREATE TABLE IF NOT EXISTS documents(
-    id uuid PRIMARY KEY 
+    id uuid PRIMARY KEY,
     tenant_id text NOT NULL,
     title text NOT NULL, 
     owner_subject text NOT NULL, 
     allowed_groups text[] NOT NULL,
-    s3_key text NOT NULL UNIQUE
-    status text NOT NULL CHECK( status IN ('pending', 'processing', 'ready', 'failed', 'retired'))
-    current_version integer NOT NULL DEFAULT 1
+    s3_key text NOT NULL UNIQUE,
+    status text NOT NULL CHECK( status IN ('pending', 'processing', 'ready', 'failed', 'retired')),
+    current_version integer NOT NULL DEFAULT 1,
     created_at timestamptz NOT NULL  DEFAULT now()
-)
+);
 
 
 CREATE INDEX IF NOT EXISTS documents_tenant_status_idx
