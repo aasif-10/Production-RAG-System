@@ -6,11 +6,11 @@ from supabase import create_client
 
 load_dotenv()
 
-SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_PROJECT_URL = os.getenv("SUPABASE_PROJECT_URL")
 SUPABASE_API_KEY = os.getenv("SUPABASE_API_KEY")
-BUCKET = os.getenv("SUPABASE_BUCKET")
+SUPABASE_BUCKET_NAME = os.getenv("SUPABASE_BUCKET_NAME")
 
-supabase = create_client(SUPABASE_URL, SUPABASE_API_KEY)
+supabase = create_client(SUPABASE_PROJECT_URL, SUPABASE_API_KEY)
 
 
 def upload_pdf(file_path: str):
@@ -22,7 +22,7 @@ def upload_pdf(file_path: str):
     storage_path = file_path.name
 
     with open(file_path, "rb") as file:
-        result = supabase.storage.from_(BUCKET).upload(
+        result = supabase.storage.from_(SUPABASE_BUCKET_NAME).upload(
             path=storage_path,
             file=file,
             file_options={"content-type": " application/pdf", "upsert": "false"},
@@ -32,7 +32,7 @@ def upload_pdf(file_path: str):
 
 
 def download_pdf(storage_path: str, output_path: str):
-    response = supabase.storage.from_(BUCKET).download(storage_path)
+    response = supabase.storage.from_(SUPABASE_BUCKET_NAME).download(storage_path)
 
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
 
