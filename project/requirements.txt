@@ -8,7 +8,7 @@ pydantic-settings
 python-dotenv
 
 # Database and vector store
-psycopg2
+psycopg
 pinecone
 supabase
 

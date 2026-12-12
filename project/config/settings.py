@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     supabase_project_url: str
     supabase_api_key: str
     supabase_bucket_name: str
+
     database_url: str
 
     rius_api_key: str
