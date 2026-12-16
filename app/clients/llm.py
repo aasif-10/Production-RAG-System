@@ -1,5 +1,7 @@
 from langchain_groq import ChatGroq
 
+from app.core.settings import get_settings
+
 
 def init_llm() -> ChatGroq:
     """
@@ -7,4 +9,9 @@ def init_llm() -> ChatGroq:
 
     :return: Configured ChatGroq instance.
     """
-    return ChatGroq(model="openai/gpt-oss-120b", temperature=0.5)
+    settings = get_settings()
+    return ChatGroq(
+        model=settings.groq_model,
+        temperature=0.5,
+        groq_api_key=settings.groq_api_key,
+    )

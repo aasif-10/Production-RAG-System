@@ -11,6 +11,10 @@ class Settings(BaseSettings):
     pinecone_index_host: str
     pinecone_ready_timeout: int
 
+    groq_api_key: str
+    groq_model: str
+    embedding_model: str
+
     supabase_project_url: str
     supabase_api_key: str
     supabase_bucket_name: str
@@ -21,6 +25,7 @@ class Settings(BaseSettings):
     rius_service_name: str
     rius_disabled: bool
     rius_capture_content: bool
+
 
 def get_settings() -> Settings:
     return Settings()

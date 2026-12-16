@@ -1,11 +1,13 @@
+from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-def split_text(text: str) -> list[str]:
-    """
-    Split text into chunks.
 
-    :param text: Text to split.
-    :return: List of chunks.
+def split_text(documents: list[Document]) -> list[Document]:
+    """
+    Split Document objects into smaller chunks.
+
+    :param documents: List of parsed Document objects to split.
+    :return: List of chunked Document objects.
     """
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=500,
@@ -13,4 +15,4 @@ def split_text(text: str) -> list[str]:
         separators=["\n\n", "\n", " ", ""],
     )
 
-    return splitter.split_text(text)
+    return splitter.split_documents(documents)
