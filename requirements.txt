@@ -13,7 +13,6 @@ pinecone
 supabase
 
 # Document parsing
-docx
 pypdf
 python-docx
 

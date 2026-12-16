@@ -81,7 +81,7 @@ def get_vector_store(document_bytes: bytes, file_type: str) -> Chroma:
     vector_store = Chroma.from_texts(
         texts= text_chunks,
         embedding= embedding_model,
-        persist_directory= Path(__file__).parent / "chroma_db" 
+        persist_directory=str(Path(__file__).parent / "chroma_db"), 
     )
 
     return vector_store
@@ -91,7 +91,7 @@ def get_retriever(vector_store: Chroma) -> VectorStoreRetriever:
     Create a similarity retriever from the given Chroma vector store.
 
     :param vector_store: Chroma vector store to build the retriever from.
-    :return: Similarity-search retriever configured with k=2.
+    :return: Similarity-search retriever configured with k=3.
     """
 
     retriever = vector_store.as_retriever(

@@ -1,7 +1,7 @@
 import psycopg
 from pathlib import Path
 from psycopg.rows import dict_row
-from config.settings import get_settings
+from app.core.settings import get_settings
 from contextlib import contextmanager
 
 
