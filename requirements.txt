@@ -13,6 +13,7 @@ pinecone
 supabase
 
 # Document parsing
+docx
 pypdf
 python-docx
 
@@ -21,3 +22,12 @@ langgraph
 
 # Additional integration (observablity)
 glassflow-rius
+
+# Rag workflow
+langchain-core
+langchain-community
+langchain-groq
+langchain-text-splitters
+langchain-huggingface
+sentence-transformers
+langchain-chroma

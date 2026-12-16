@@ -1,5 +1,3 @@
-from functools import lru_cache
-
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -24,7 +22,5 @@ class Settings(BaseSettings):
     rius_disabled: bool
     rius_capture_content: bool
 
-
-@lru_cache
 def get_settings() -> Settings:
     return Settings()
