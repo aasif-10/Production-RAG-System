@@ -20,7 +20,7 @@ def initialize():
             disabled=settings.rius_disabled,
             capture_content=settings.rius_capture_content,
         )
-        log.info("Rius observablity enabled")
+        log.info("Rius observability enabled")
 
     except Exception as e:
         log.exception(f"Error initializing Rius: {e}")

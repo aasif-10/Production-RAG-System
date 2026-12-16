@@ -18,7 +18,7 @@ def connection():
 
 
 def initialize_database():
-    schema_path = Path(__file__).parent.parent / "infra" / "schema.sql"
+    schema_path = Path(__file__).parent / "schema.sql"
     schema = schema_path.read_text(encoding="utf-8")
 
     with connection() as conn:
